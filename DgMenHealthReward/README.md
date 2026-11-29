@@ -7,7 +7,7 @@ A CounterStrikeSharp plugin for CS2.
 - Body kill: grants the configured amount of HP (default: 25).
 - Health is capped at 100 HP.
 - World kills, invalid attackers and suicides do not grant health.
-- A private chat notification is sent only to the player who received HP. The message shows the amount actually restored.
+- A private chat notification is sent only to the player who received HP. The `[RezTop]` prefix uses orange `Rez` and red `Top` with white brackets; the heart is yellow, the restored HP amount is green, and the remaining text is white.
 - Setting a reward to 0 disables that reward.
 
 ## Configuration
