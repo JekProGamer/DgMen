@@ -1,4 +1,5 @@
 using CounterStrikeSharp.API.Core;
+using DgMenHealthReward;
 using CounterStrikeSharp.API.Modules.Admin;
 using CounterStrikeSharp.API;
 using Newtonsoft.Json;
