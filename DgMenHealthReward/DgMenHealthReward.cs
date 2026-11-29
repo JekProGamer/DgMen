@@ -82,7 +82,7 @@ public sealed class DgMenHealthReward : BasePlugin, IPluginConfig<DgMenHealthRew
 
         // PrintToChat sends this notification only to the player who received HP.
         var reason = gameEvent.Headshot ? "за убийство в голову" : "за убийство в тело";
-        attacker.PrintToChat($"{ChatColors.Green}❤️ +{grantedHealth} HP {ChatColors.Default}{reason}!");
+        attacker.PrintToChat($"{ChatColors.Default}[{ChatColors.Gold}Rez{ChatColors.Red}Top{ChatColors.Default}] {ChatColors.Yellow}❤️ {ChatColors.Green}+{grantedHealth} HP {ChatColors.Default}{reason}!");
 
         return HookResult.Continue;
     }
