@@ -1,5 +1,5 @@
 using CounterStrikeSharp.API.Core;
-using DgMenHealthReward;
+using DgMenPlugin = global::DgMenHealthReward.DgMenHealthReward;
 using CounterStrikeSharp.API.Modules.Admin;
 using CounterStrikeSharp.API;
 using Newtonsoft.Json;
@@ -135,22 +135,22 @@ public class Helper
 
     public static void ClearVariables()
     {
-        DgMenHealthReward.Instance.g_Main.loadoutsGivenPerPlayer.Clear();
-        DgMenHealthReward.Instance.g_Main.JsonData?.Clear();
+        DgMenPlugin.Instance.g_Main.loadoutsGivenPerPlayer.Clear();
+        DgMenPlugin.Instance.g_Main.JsonData?.Clear();
 
-        DgMenHealthReward.Instance.g_Main.RemoveBuyMenu = false;
-        DgMenHealthReward.Instance.g_Main.RemoveKnifeCT = false;
-        DgMenHealthReward.Instance.g_Main.RemoveKnifeT = false;
-        DgMenHealthReward.Instance.g_Main.ForceRemoveServerCommands = false;
-        DgMenHealthReward.Instance.g_Main.ForceRemoveClientCommands = false;
-        DgMenHealthReward.Instance.g_Main.ForceStripCTPlayers = false;
-        DgMenHealthReward.Instance.g_Main.ForceStripTPlayers = false;
-        DgMenHealthReward.Instance.g_Main.ForceRemoveGroundWeapons = false;
-        DgMenHealthReward.Instance.g_Main.DelayGiveLoadOut = 0.0f;
-        DgMenHealthReward.Instance.g_Main.GiveHealthCT = -1;
-        DgMenHealthReward.Instance.g_Main.GiveHealthT = -1;
-        DgMenHealthReward.Instance.g_Main.GiveArmorCT = -1;
-        DgMenHealthReward.Instance.g_Main.GiveArmorT = -1;
+        DgMenPlugin.Instance.g_Main.RemoveBuyMenu = false;
+        DgMenPlugin.Instance.g_Main.RemoveKnifeCT = false;
+        DgMenPlugin.Instance.g_Main.RemoveKnifeT = false;
+        DgMenPlugin.Instance.g_Main.ForceRemoveServerCommands = false;
+        DgMenPlugin.Instance.g_Main.ForceRemoveClientCommands = false;
+        DgMenPlugin.Instance.g_Main.ForceStripCTPlayers = false;
+        DgMenPlugin.Instance.g_Main.ForceStripTPlayers = false;
+        DgMenPlugin.Instance.g_Main.ForceRemoveGroundWeapons = false;
+        DgMenPlugin.Instance.g_Main.DelayGiveLoadOut = 0.0f;
+        DgMenPlugin.Instance.g_Main.GiveHealthCT = -1;
+        DgMenPlugin.Instance.g_Main.GiveHealthT = -1;
+        DgMenPlugin.Instance.g_Main.GiveArmorCT = -1;
+        DgMenPlugin.Instance.g_Main.GiveArmorT = -1;
 
         Server.ExecuteCommand("sv_buy_status_override -1");
     }
@@ -223,7 +223,7 @@ public class Helper
 
             if (selectedMap != null)
             {
-                DgMenHealthReward.Instance.g_Main.JsonData = JsonConvert.DeserializeObject<Dictionary<string, dynamic>>(selectedMap.ToString());
+                DgMenPlugin.Instance.g_Main.JsonData = JsonConvert.DeserializeObject<Dictionary<string, dynamic>>(selectedMap.ToString());
                 SetValuesToGlobals();
                 if (player != null && player.IsValid)
                     player.PrintToChat(" \x06[Spawn-Loadout] \x03 Weapons_Settings.json Loaded Successfully");
@@ -338,9 +338,9 @@ public class Helper
             stripWeapons = true;
         else if (stripWeapons_T && player.TeamNum == (byte)CsTeam.Terrorist)
             stripWeapons = true;
-        else if (DgMenHealthReward.Instance.g_Main.ForceStripCTPlayers && player.TeamNum == (byte)CsTeam.CounterTerrorist)
+        else if (DgMenPlugin.Instance.g_Main.ForceStripCTPlayers && player.TeamNum == (byte)CsTeam.CounterTerrorist)
             stripWeapons = true;
-        else if (DgMenHealthReward.Instance.g_Main.ForceStripTPlayers && player.TeamNum == (byte)CsTeam.Terrorist)
+        else if (DgMenPlugin.Instance.g_Main.ForceStripTPlayers && player.TeamNum == (byte)CsTeam.Terrorist)
             stripWeapons = true;
 
 
@@ -348,9 +348,9 @@ public class Helper
             stripKnife = true;
         else if (stripKnife_T && player.TeamNum == (byte)CsTeam.Terrorist)
             stripKnife = true;
-        else if (DgMenHealthReward.Instance.g_Main.RemoveKnifeCT && player.TeamNum == (byte)CsTeam.CounterTerrorist)
+        else if (DgMenPlugin.Instance.g_Main.RemoveKnifeCT && player.TeamNum == (byte)CsTeam.CounterTerrorist)
             stripKnife = true;
-        else if (DgMenHealthReward.Instance.g_Main.RemoveKnifeT && player.TeamNum == (byte)CsTeam.Terrorist)
+        else if (DgMenPlugin.Instance.g_Main.RemoveKnifeT && player.TeamNum == (byte)CsTeam.Terrorist)
             stripKnife = true;
 
         if (stripWeapons)
@@ -512,7 +512,7 @@ public class Helper
     }
     public static void SetValuesToGlobals()
     {
-        var jsonValues = DgMenHealthReward.Instance.g_Main.JsonData;
+        var jsonValues = DgMenPlugin.Instance.g_Main.JsonData;
         if (jsonValues == null || jsonValues.Count == 0)return;
 
         if (jsonValues.ContainsKey("Force_Strip_CT_Players"))
@@ -522,7 +522,7 @@ public class Helper
                                     : false;
             if (Force_Strip_CT_Players)
             {
-                DgMenHealthReward.Instance.g_Main.ForceStripCTPlayers = true; 
+                DgMenPlugin.Instance.g_Main.ForceStripCTPlayers = true; 
             }
         }
 
@@ -533,7 +533,7 @@ public class Helper
                                     : false;
             if (Force_Strip_T_Players)
             {
-                DgMenHealthReward.Instance.g_Main.ForceStripTPlayers = true; 
+                DgMenPlugin.Instance.g_Main.ForceStripTPlayers = true; 
             }
         }
 
@@ -544,7 +544,7 @@ public class Helper
                                     : false;
             if (RemoveBuyMenu)
             {
-                DgMenHealthReward.Instance.g_Main.RemoveBuyMenu = true; 
+                DgMenPlugin.Instance.g_Main.RemoveBuyMenu = true; 
             }
         }
 
@@ -555,7 +555,7 @@ public class Helper
                                     : -1;
             if (Players_Health_CT > -1)
             {
-                DgMenHealthReward.Instance.g_Main.GiveHealthCT = Players_Health_CT; 
+                DgMenPlugin.Instance.g_Main.GiveHealthCT = Players_Health_CT; 
             }
         }
         if (jsonValues.ContainsKey("Players_Health_T"))
@@ -565,7 +565,7 @@ public class Helper
                                     : -1;
             if (Players_Health_T > -1)
             {
-                DgMenHealthReward.Instance.g_Main.GiveHealthT = Players_Health_T; 
+                DgMenPlugin.Instance.g_Main.GiveHealthT = Players_Health_T; 
             }
         }
 
@@ -576,7 +576,7 @@ public class Helper
                                     : -1;
             if (Players_Armor_CT > -1)
             {
-                DgMenHealthReward.Instance.g_Main.GiveArmorCT = Players_Armor_CT; 
+                DgMenPlugin.Instance.g_Main.GiveArmorCT = Players_Armor_CT; 
             }
         }
 
@@ -587,7 +587,7 @@ public class Helper
                                     : -1;
             if (Players_Armor_T > -1)
             {
-                DgMenHealthReward.Instance.g_Main.GiveArmorT = Players_Armor_T; 
+                DgMenPlugin.Instance.g_Main.GiveArmorT = Players_Armor_T; 
             }
         }
 
@@ -598,7 +598,7 @@ public class Helper
                                     : false;
             if (Remove_Knife_CT)
             {
-                DgMenHealthReward.Instance.g_Main.RemoveKnifeCT = true; 
+                DgMenPlugin.Instance.g_Main.RemoveKnifeCT = true; 
             }
         }
 
@@ -609,7 +609,7 @@ public class Helper
                                     : false;
             if (Remove_Knife_T)
             {
-                DgMenHealthReward.Instance.g_Main.RemoveKnifeT = true; 
+                DgMenPlugin.Instance.g_Main.RemoveKnifeT = true; 
             }
         }
 
@@ -620,7 +620,7 @@ public class Helper
                                     : false;
             if (RemoveServerCommands)
             {
-                DgMenHealthReward.Instance.g_Main.ForceRemoveServerCommands = true; 
+                DgMenPlugin.Instance.g_Main.ForceRemoveServerCommands = true; 
             }
         }
 
@@ -631,7 +631,7 @@ public class Helper
                                     : false;
             if (RemoveClientCommands)
             {
-                DgMenHealthReward.Instance.g_Main.ForceRemoveClientCommands = true; 
+                DgMenPlugin.Instance.g_Main.ForceRemoveClientCommands = true; 
             }
         }
 
@@ -642,7 +642,7 @@ public class Helper
                                     : false;
             if (Remove_Ground_Weapons_After_Give_Loadouts)
             {
-                DgMenHealthReward.Instance.g_Main.ForceRemoveGroundWeapons = true; 
+                DgMenPlugin.Instance.g_Main.ForceRemoveGroundWeapons = true; 
             }
         }
 
@@ -653,17 +653,17 @@ public class Helper
                                     : 0.0f;
             if (DelayGiveLoadout > 0.0f)
             {
-                DgMenHealthReward.Instance.g_Main.DelayGiveLoadOut = DelayGiveLoadout; 
+                DgMenPlugin.Instance.g_Main.DelayGiveLoadOut = DelayGiveLoadout; 
             }
         }
 
-        if(DgMenHealthReward.Instance.g_Main.RemoveBuyMenu)
+        if(DgMenPlugin.Instance.g_Main.RemoveBuyMenu)
         {
             Server.ExecuteCommand("sv_buy_status_override 3");
         }
 
-        bool GetBoolServerCommands = DgMenHealthReward.Instance.g_Main.ForceRemoveServerCommands? true : false;
-        bool GetBoolClientCommands = DgMenHealthReward.Instance.g_Main.ForceRemoveClientCommands? true : false;
+        bool GetBoolServerCommands = DgMenPlugin.Instance.g_Main.ForceRemoveServerCommands? true : false;
+        bool GetBoolClientCommands = DgMenPlugin.Instance.g_Main.ForceRemoveClientCommands? true : false;
         ClearMapCommands(GetBoolServerCommands,GetBoolClientCommands);
     }
 
@@ -794,16 +794,16 @@ public class Helper
             
         }else
         {
-            if(DgMenHealthReward.Instance.g_Main.GiveHealthCT > -1 || DgMenHealthReward.Instance.g_Main.GiveHealthT > -1)
+            if(DgMenPlugin.Instance.g_Main.GiveHealthCT > -1 || DgMenPlugin.Instance.g_Main.GiveHealthT > -1)
             {
-                if(DgMenHealthReward.Instance.g_Main.GiveHealthCT > -1 && player.TeamNum == (byte)CsTeam.CounterTerrorist)
+                if(DgMenPlugin.Instance.g_Main.GiveHealthCT > -1 && player.TeamNum == (byte)CsTeam.CounterTerrorist)
                 {
-                    player.PlayerPawn.Value.Health = DgMenHealthReward.Instance.g_Main.GiveHealthCT;
+                    player.PlayerPawn.Value.Health = DgMenPlugin.Instance.g_Main.GiveHealthCT;
                     Utilities.SetStateChanged(player.PlayerPawn.Value, "CBaseEntity", "m_iHealth");
                 }
-                if(DgMenHealthReward.Instance.g_Main.GiveHealthT > -1 && player.TeamNum == (byte)CsTeam.Terrorist)
+                if(DgMenPlugin.Instance.g_Main.GiveHealthT > -1 && player.TeamNum == (byte)CsTeam.Terrorist)
                 {
-                    player.PlayerPawn.Value.Health = DgMenHealthReward.Instance.g_Main.GiveHealthT;
+                    player.PlayerPawn.Value.Health = DgMenPlugin.Instance.g_Main.GiveHealthT;
                     Utilities.SetStateChanged(player.PlayerPawn.Value, "CBaseEntity", "m_iHealth");
                 }
             }
@@ -825,16 +825,16 @@ public class Helper
             
         }else
         {
-            if(DgMenHealthReward.Instance.g_Main.GiveArmorCT > -1 || DgMenHealthReward.Instance.g_Main.GiveArmorT > -1)
+            if(DgMenPlugin.Instance.g_Main.GiveArmorCT > -1 || DgMenPlugin.Instance.g_Main.GiveArmorT > -1)
             {
-                if(DgMenHealthReward.Instance.g_Main.GiveArmorCT > -1 && player.TeamNum == (byte)CsTeam.CounterTerrorist)
+                if(DgMenPlugin.Instance.g_Main.GiveArmorCT > -1 && player.TeamNum == (byte)CsTeam.CounterTerrorist)
                 {
-                    player.PlayerPawn.Value.ArmorValue = DgMenHealthReward.Instance.g_Main.GiveArmorCT;
+                    player.PlayerPawn.Value.ArmorValue = DgMenPlugin.Instance.g_Main.GiveArmorCT;
                     Utilities.SetStateChanged(player.PlayerPawn.Value, "CCSPlayerPawn", "m_ArmorValue");
                 }
-                if(DgMenHealthReward.Instance.g_Main.GiveArmorT > -1 && player.TeamNum == (byte)CsTeam.Terrorist)
+                if(DgMenPlugin.Instance.g_Main.GiveArmorT > -1 && player.TeamNum == (byte)CsTeam.Terrorist)
                 {
-                    player.PlayerPawn.Value.ArmorValue = DgMenHealthReward.Instance.g_Main.GiveArmorT;
+                    player.PlayerPawn.Value.ArmorValue = DgMenPlugin.Instance.g_Main.GiveArmorT;
                     Utilities.SetStateChanged(player.PlayerPawn.Value, "CCSPlayerPawn", "m_ArmorValue");
                 }
             }
