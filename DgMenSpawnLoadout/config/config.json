@@ -1,0 +1,6 @@
+{
+  "SL_Reload_Weapons_Settings_Flags": "@css/root,@css/admin",
+  "SL_Reload_Weapons_Settings_CommandsInGame": "!loadouts,!relaodloadouts,!restartloadouts,!loadout,!relaodloadout,!restartloadout",
+  "AutoUpdateSignatures": true,
+  "EnableDebug": false
+}
