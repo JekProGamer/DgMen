@@ -1,7 +1,8 @@
 # DgMen
 
-CounterStrikeSharp plugins for CS2.
+Unified CounterStrikeSharp plugin for CS2.
 
-## Plugins
-- [DgMenHealthReward](DgMenHealthReward/README.md) — grants 100 HP for a headshot kill or 25 HP for a body kill, with a 100 HP cap.
-- [DgMenSpawnLoadout](DgMenSpawnLoadout/README.md) — configurable CT/T spawn loadouts with map and VIP support.
+## Features
+- [DgMen](DgMenHealthReward/README.md) — health rewards for kills and configurable CT/T spawn loadouts, including map-specific and VIP/admin presets.
+
+Both features are built into one plugin DLL. There is no separate Spawn-Loadout plugin.

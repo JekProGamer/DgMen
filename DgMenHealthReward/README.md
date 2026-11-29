@@ -1,39 +1,52 @@
-# DgMen Health Reward
+# DgMen
 
-A CounterStrikeSharp plugin for CS2.
+Unified CounterStrikeSharp plugin for CS2. This project combines the original DgMen health reward feature with the spawn loadout functionality adapted from [Spawn-Loadout-GoldKingZ](https://github.com/oqyh/cs2-Spawn-Loadout-GoldKingZ) by Gold KingZ.
 
-## Rules
-- Headshot kill: grants the configured amount of HP (default: 100).
-- Body kill: grants the configured amount of HP (default: 25).
+## Features
+
+### Health rewards
+- Headshot kill: configured HP reward (default 100).
+- Body kill: configured HP reward (default 25).
 - Health is capped at 100 HP.
 - World kills, invalid attackers and suicides do not grant health.
-- A private chat notification is sent only to the player who received HP. The `[RezTop]` prefix uses orange `Rez` and red `Top` with white brackets; the heart is yellow, the restored HP amount is green, and the remaining text is white.
-- Setting a reward to 0 disables that reward.
+- Private notification to the player receiving HP.
+- Set either reward to 0 to disable it.
 
-## Configuration
-
-CounterStrikeSharp automatically creates the plugin configuration file on first load:
-
+Health reward configuration remains at:
 `game/csgo/addons/counterstrikesharp/configs/plugins/DgMenHealthReward/DgMenHealthReward.json`
 
-Example:
+### Spawn loadouts
+- Separate weapon sets for CT and T.
+- Map-specific settings and `ANY` fallback.
+- VIP/admin flag restrictions for individual loadouts.
+- Automatic grenade refills.
+- Optional health and armor on spawn.
+- Optional stripping, knife removal, buy-menu restrictions and ground weapon cleanup.
+- Round restrictions, one-time-per-round loadouts and configurable give delay.
+- In-game reload commands: `!loadouts`, `!loadout` and aliases.
 
-```json
-{
-  "HeadshotReward": 100,
-  "BodyKillReward": 25
-}
+Spawn loadout files are stored in the same plugin directory:
+- `config/config.json` — reload permissions, chat commands and utility options.
+- `config/Weapons_Settings.json` — weapon loadouts by map/team.
+- `gamedata/Spawn_Loadout_gamedata.json` — GiveNamedItem2 signatures.
+- `lang/en.json` — chat messages.
+
+## Build
+
+Requires .NET 10 SDK.
+
+```bash
+dotnet restore
+dotnet build -c Release
 ```
 
-Change either value to an integer from 0 to 100. Save the file and reload the plugin (or restart the server) for the changes to take effect. The 100 HP health cap is unchanged.
+This produces one plugin DLL: `DgMenHealthReward.dll`. There is no separate SpawnLoadout DLL.
 
 ## Install
-1. Build with the .NET 10 SDK:
-   `dotnet restore`
-   `dotnet build -c Release`
-2. Copy `bin/Release/net10.0/DgMenHealthReward.dll` to:
-   `game/csgo/addons/counterstrikesharp/plugins/DgMenHealthReward/`
-3. Restart the server or reload the plugin.
 
-## Notes
-This repository contains source code. The DLL must be built before installation. Test on your server's installed CounterStrikeSharp version before using it in production.
+Copy the built DLL and accompanying `config`, `gamedata`, and `lang` folders into:
+`game/csgo/addons/counterstrikesharp/plugins/DgMenHealthReward/`
+
+Keep the existing DgMenHealthReward installation folder so the current health-reward configuration remains in place. Restart the server or reload DgMenHealthReward after replacing the files.
+
+The included Weapons_Settings.json is the upstream example configuration; review and customize it for your server before enabling loadouts.

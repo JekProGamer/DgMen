@@ -3,10 +3,12 @@ using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
 using CounterStrikeSharp.API.Modules.Config;
 using CounterStrikeSharp.API.Modules.Utils;
+using Spawn_Loadout_GoldKingZ;
+using Spawn_Loadout_GoldKingZ.Config;
 
 namespace DgMenHealthReward;
 
-public sealed class DgMenHealthRewardConfig : BasePluginConfig
+public sealed partial class DgMenHealthRewardConfig : BasePluginConfig
 {
     [JsonPropertyName("HeadshotReward")]
     public int HeadshotReward { get; set; } = 100;
@@ -18,9 +20,13 @@ public sealed class DgMenHealthRewardConfig : BasePluginConfig
 public sealed class DgMenHealthReward : BasePlugin, IPluginConfig<DgMenHealthRewardConfig>
 {
     public override string ModuleName => "DgMen Health Reward";
-    public override string ModuleVersion => "1.1.0";
+    public override string ModuleVersion => "1.2.0";
     public override string ModuleAuthor => "DgMen";
-    public override string ModuleDescription => "Configurable health rewards for kills, with a 100 HP cap.";
+    public override string ModuleDescription => "DgMen: health rewards and configurable spawn loadouts.";
+
+    public static DgMenHealthReward Instance { get; private set; } = null!;
+    public Globals g_Main = new();
+    private readonly PlayerChat _PlayerChat = new();
 
     public DgMenHealthRewardConfig Config { get; set; } = new();
 
@@ -34,7 +40,31 @@ public sealed class DgMenHealthReward : BasePlugin, IPluginConfig<DgMenHealthRew
 
     public override void Load(bool hotReload)
     {
+        Instance = this;
         RegisterEventHandler<EventPlayerDeath>(OnPlayerDeath);
+
+        Configs.Load(ModuleDirectory);
+        Configs.Shared.CookiesModule = ModuleDirectory;
+        Configs.Shared.StringLocalizer = Localizer;
+
+        _ = Task.Run(async () => await Helper.DownloadMissingFiles());
+        Configs.Shared.CustomFunctions = new CustomGameData();
+
+        RegisterEventHandler<EventPlayerSpawn>(OnEventPlayerSpawn, HookMode.Post);
+        RegisterEventHandler<EventGrenadeThrown>(OnEventGrenadeThrown, HookMode.Post);
+        RegisterEventHandler<EventPlayerDisconnect>(OnPlayerDisconnect);
+        RegisterListener<Listeners.OnMapStart>(OnMapStart);
+        RegisterListener<Listeners.OnMapEnd>(OnMapEnd);
+        RegisterEventHandler<EventRoundStart>(OnEventRoundStart);
+        RegisterEventHandler<EventRoundPrestart>(OnEventRoundPrestart, HookMode.Pre);
+        AddCommandListener("say", OnPlayerChat, HookMode.Post);
+        AddCommandListener("say_team", OnPlayerChatTeam, HookMode.Post);
+
+        if (hotReload)
+        {
+            Helper.SetValues();
+            Helper.ClearMapCommands(g_Main.ForceRemoveServerCommands, g_Main.ForceRemoveClientCommands);
+        }
     }
 
     private HookResult OnPlayerDeath(EventPlayerDeath gameEvent, GameEventInfo info)
@@ -85,5 +115,9 @@ public sealed class DgMenHealthReward : BasePlugin, IPluginConfig<DgMenHealthRew
         attacker.PrintToChat($"{ChatColors.Default}[{ChatColors.Gold}Rez{ChatColors.Red}Top{ChatColors.Default}] {ChatColors.Yellow}❤️ {ChatColors.Green}+{grantedHealth} HP {ChatColors.Default}{reason}!");
 
         return HookResult.Continue;
+    }
+    public override void Unload(bool hotReload)
+    {
+        Helper.ClearVariables();
     }
 }

@@ -1,85 +1,37 @@
-using Newtonsoft.Json;
 using CounterStrikeSharp.API;
 using CounterStrikeSharp.API.Core;
-using CounterStrikeSharp.API.Modules.Utils;
 using CounterStrikeSharp.API.Modules.Timers;
-using Spawn_Loadout_GoldKingZ.Config;
-using Newtonsoft.Json.Linq;
-using CounterStrikeSharp.API.Modules.Admin;
-using CounterStrikeSharp.API.Core.Attributes.Registration;
 using CounterStrikeSharp.API.Modules.Commands;
-using CounterStrikeSharp.API.Core.Attributes;
-using CounterStrikeSharp.API.Modules.Entities;
+using Spawn_Loadout_GoldKingZ;
+using Spawn_Loadout_GoldKingZ.Config;
 
-namespace Spawn_Loadout_GoldKingZ;
+namespace DgMenHealthReward;
 
-public class SpawnLoadoutGoldKingZ : BasePlugin
+public sealed partial class DgMenHealthReward
 {
-    public override string ModuleName => "DgMen Spawn Loadout";
-    public override string ModuleVersion => "1.0.8";
-    public override string ModuleAuthor => "DgMen";
-    public override string ModuleDescription => "Map-, team- and flag-based spawn loadouts for CS2.";
-
-    public static SpawnLoadoutGoldKingZ Instance { get; set; } = new();
-    public Globals g_Main = new();
-    private readonly PlayerChat _PlayerChat = new();
-    
-    public override void Load(bool hotReload)
-    {
-        Instance = this;
-        Configs.Load(ModuleDirectory);
-        Configs.Shared.CookiesModule = ModuleDirectory;
-        Configs.Shared.StringLocalizer = Localizer;
-
-        _ = Task.Run(async () =>
-        {
-            await Helper.DownloadMissingFiles();
-        });
-
-        Configs.Shared.CustomFunctions = new CustomGameData();
-        
-
-        RegisterEventHandler<EventPlayerSpawn>(OnEventPlayerSpawn, HookMode.Post);
-        RegisterEventHandler<EventGrenadeThrown>(OnEventGrenadeThrown, HookMode.Post);
-        RegisterEventHandler<EventPlayerDisconnect>(OnPlayerDisconnect);
-        RegisterListener<Listeners.OnMapStart>(OnMapStart);
-        RegisterListener<Listeners.OnMapEnd>(OnMapEnd);
-        RegisterEventHandler<EventRoundStart>(OnEventRoundStart);
-        RegisterEventHandler<EventRoundPrestart>(OnEventRoundPrestart, HookMode.Pre);
-        AddCommandListener("say", OnPlayerChat, HookMode.Post);
-		AddCommandListener("say_team", OnPlayerChatTeam, HookMode.Post);
-        
-        if(hotReload)
-        {
-            Helper.SetValues();
-            bool GetBoolServerCommands = g_Main.ForceRemoveServerCommands? true : false;
-            bool GetBoolClientCommands = g_Main.ForceRemoveClientCommands? true : false;
-            Helper.ClearMapCommands(GetBoolServerCommands,GetBoolClientCommands);
-        }
-        
-    }
-    
-    public void OnMapStart(string mapname)
+public void OnMapStart(string mapname)
     {
         Helper.SetValues();
         bool GetBoolServerCommands = g_Main.ForceRemoveServerCommands? true : false;
         bool GetBoolClientCommands = g_Main.ForceRemoveClientCommands? true : false;
         Helper.ClearMapCommands(GetBoolServerCommands,GetBoolClientCommands);
     }
-    private HookResult OnPlayerChat(CCSPlayerController? player, CommandInfo info)
+
+private HookResult OnPlayerChat(CCSPlayerController? player, CommandInfo info)
 	{
         if (player == null || !player.IsValid)return HookResult.Continue;
         _PlayerChat.OnPlayerChat(player, info, false);
         return HookResult.Continue;
     }
-    private HookResult OnPlayerChatTeam(CCSPlayerController? player, CommandInfo info)
+
+private HookResult OnPlayerChatTeam(CCSPlayerController? player, CommandInfo info)
 	{
         if (player == null || !player.IsValid)return HookResult.Continue;
         _PlayerChat.OnPlayerChat(player, info, true);
         return HookResult.Continue;
     }
-    
-    public HookResult OnEventGrenadeThrown(EventGrenadeThrown @event, GameEventInfo info)
+
+public HookResult OnEventGrenadeThrown(EventGrenadeThrown @event, GameEventInfo info)
     {
         if (@event == null)return HookResult.Continue;
 
@@ -193,8 +145,7 @@ public class SpawnLoadoutGoldKingZ : BasePlugin
         return HookResult.Continue;
     }
 
-    
-    private HookResult OnEventPlayerSpawn(EventPlayerSpawn @event, GameEventInfo info)
+private HookResult OnEventPlayerSpawn(EventPlayerSpawn @event, GameEventInfo info)
     {
         if (@event == null) return HookResult.Continue;
 
@@ -328,7 +279,7 @@ public class SpawnLoadoutGoldKingZ : BasePlugin
         return HookResult.Continue;
     }
 
-    private HookResult OnEventRoundPrestart(EventRoundPrestart @event, GameEventInfo info)
+private HookResult OnEventRoundPrestart(EventRoundPrestart @event, GameEventInfo info)
     {
         if(@event == null)return HookResult.Continue;
 
@@ -344,7 +295,7 @@ public class SpawnLoadoutGoldKingZ : BasePlugin
         return HookResult.Continue;
     }
 
-    private HookResult OnEventRoundStart(EventRoundStart @event, GameEventInfo info)
+private HookResult OnEventRoundStart(EventRoundStart @event, GameEventInfo info)
     {
         if(@event == null)return HookResult.Continue;
 
@@ -362,8 +313,7 @@ public class SpawnLoadoutGoldKingZ : BasePlugin
         return HookResult.Continue;
     }
 
-
-    private HookResult OnPlayerDisconnect(EventPlayerDisconnect @event, GameEventInfo info)
+private HookResult OnPlayerDisconnect(EventPlayerDisconnect @event, GameEventInfo info)
     {
         if (@event == null)return HookResult.Continue;
         var player = @event.Userid;
@@ -374,12 +324,8 @@ public class SpawnLoadoutGoldKingZ : BasePlugin
 
         return HookResult.Continue;
     }
-    
-    public void OnMapEnd()
-    {
-        Helper.ClearVariables();
-    }
-    public override void Unload(bool hotReload)
+
+public void OnMapEnd()
     {
         Helper.ClearVariables();
     }
