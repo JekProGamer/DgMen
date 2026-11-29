@@ -8,7 +8,7 @@ using Spawn_Loadout_GoldKingZ.Config;
 
 namespace DgMenHealthReward;
 
-public sealed partial class DgMenHealthRewardConfig : BasePluginConfig
+public sealed class DgMenHealthRewardConfig : BasePluginConfig
 {
     [JsonPropertyName("HeadshotReward")]
     public int HeadshotReward { get; set; } = 100;
@@ -17,7 +17,7 @@ public sealed partial class DgMenHealthRewardConfig : BasePluginConfig
     public int BodyKillReward { get; set; } = 25;
 }
 
-public sealed class DgMenHealthReward : BasePlugin, IPluginConfig<DgMenHealthRewardConfig>
+public sealed partial class DgMenHealthReward : BasePlugin, IPluginConfig<DgMenHealthRewardConfig>
 {
     public override string ModuleName => "DgMen Health Reward";
     public override string ModuleVersion => "1.2.0";
